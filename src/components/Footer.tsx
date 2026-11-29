@@ -19,6 +19,7 @@ const NAV_LINKS = [
 
 const COMPANY_LINKS = [
   { to: '/blog', label: 'Blog' },
+  { to: '/use-cases', label: 'Use cases' },
   ...FOOTER_LEGAL_LINKS,
 ] as const;
 
@@ -35,7 +36,7 @@ export function Footer() {
               <span className="text-base tracking-tight">Mentora AI</span>
             </div>
             <p className="text-sm text-[#71717a] mb-5 max-w-sm leading-relaxed">
-              Real-time AI copilot for live calls and technical interviews. Sub-second audio transcription, contextual answers, and screen share invisible overlay.
+              Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay.
             </p>
             <div className="mb-6">
               <a
@@ -46,7 +47,7 @@ export function Footer() {
               >
                 <img
                   src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1175821&theme=light&t=1782303221233"
-                  alt="Mentora AI - AI meeting assistant and summarisation tool | Product Hunt"
+                  alt="Mentora AI - Real-time AI copilot for live calls and interviews | Product Hunt"
                   width="180"
                   height="39"
                   className="w-[180px] h-[39px]"

@@ -1,17 +1,18 @@
 # Mentora Marketing Site
 
-Marketing landing page for [Mentora AI Meeting Assistant](https://github.com/yhimanshu22/mentora).
+Marketing site for **Mentora** — a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay.
 
-[![Mentora AI - AI meeting assistant for interviews and meetings | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1175821&theme=light&t=1782303221233)](https://www.producthunt.com/products/mentora-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-mentora-ai)
+[![Mentora AI - Real-time AI copilot for live calls and interviews | Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1175821&theme=light&t=1782303221233)](https://www.producthunt.com/products/mentora-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-mentora-ai)
 
+Live: [https://mentora.cv](https://mentora.cv)
 
-Separate from the desktop app repo — deploy this as a static site (Vercel, Netlify, GitHub Pages, etc.).
+Separate from the desktop app repo — deploy this as a static site (Vercel, etc.).
 
 ## Stack
 
 - React 19 + Vite 6 + TypeScript
-- Static HTML/CSS (no backend)
-- Dark glass UI matching the Mentora desktop app
+- Prerendered HTML for SEO (`scripts/prerender.ts`)
+- `llms.txt` + markdown mirrors (`scripts/generate-seo-files.ts`)
 
 ## Development
 
@@ -29,44 +30,12 @@ npm run build
 npm run preview
 ```
 
-Output: `dist/`
+Output: `dist/` (includes `robots.txt`, `sitemap.xml`, `llms.txt`, markdown mirrors)
 
-## Deploy
+## SEO ops
 
-**Vercel / Netlify:** Connect this repo, build command `npm run build`, output `dist`.
-
-**GitHub Pages:** See [Vite static deploy docs](https://vite.dev/guide/static-deploy.html#github-pages).
-
-## Create the GitHub repo
-
-From this folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial marketing landing page for Mentora."
-gh repo create mentora-marketing --public --source=. --push
-```
-
-Or create an empty repo on GitHub, then:
-
-```bash
-git remote add origin git@github.com:YOUR_USER/mentora-marketing.git
-git push -u origin main
-```
+See [`seo/PLAYBOOK.md`](seo/PLAYBOOK.md) for the weekly loop (GSC regexes, buyer questions, AI citation scorecard).
 
 ## Customize
 
-Edit links and copy in `src/content.ts`:
-
-- `GITHUB_URL` — open-source app repo
-- `LIFETIME_URL` — paid edition download page
-
-## Sections
-
-1. **Hero** — value prop + app mockup
-2. **Features** — six capability cards
-3. **How it works** — four-step flow
-4. **Pricing** — Open Source vs Lifetime
-5. **CTA** — GitHub star / download
-6. **Footer**
+Edit copy and links in `src/content.ts` — keep `PRODUCT_ONE_LINER` identical on external profiles (GitHub, G2, Crunchbase, LinkedIn, Product Hunt).

@@ -22,4 +22,46 @@ Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
+User-agent: ClaudeBot
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
+User-agent: CCBot
+Allow: /
+Disallow: /login
+Disallow: /billing
+Disallow: /billing/
+
 Sitemap: https://mentora.cv/sitemap.xml

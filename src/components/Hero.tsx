@@ -28,7 +28,7 @@ export function Hero() {
 
         {/* Subtitle */}
         <p className="text-[1.15rem] text-[#a1a1aa] max-w-2xl mb-10 leading-relaxed font-normal">
-          Mentora listens to live system audio, understands your screen, and streams instant talking points, answers, and code guidance in a private desktop overlay that never shows on screen shares.
+          Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay — for candidates and professionals who need live answers, not post-call notes.
         </p>
 
         {/* Primary and Secondary CTA group */}

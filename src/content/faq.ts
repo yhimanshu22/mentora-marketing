@@ -7,7 +7,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'What is Mentora and what does it do?',
     answer:
-      'Mentora is a real-time AI copilot for live calls, technical interviews, and meetings. It listens to conversation audio, captures on-screen context, and streams instant talking points, answers, and code solutions directly onto a discreet desktop overlay.',
+      'Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay. It is a desktop interview and meeting copilot for candidates and professionals who need live answers without meeting bots — not a post-call note taker.',
   },
   {
     question: 'How does Mentora compare to Cluely and other alternatives?',

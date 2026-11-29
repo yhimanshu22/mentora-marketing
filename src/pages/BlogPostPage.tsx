@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Seo } from '../components/Seo';
-import { getBlogPost } from '../content/blog';
+import { BLOG_POSTS, getBlogPost } from '../content/blog';
 import { container, glassCard } from '../lib/classes';
+import { renderLinkedText } from '../lib/richText';
 import { blogPostJsonLd, getBlogPostSeo } from '../seo';
 
 export function BlogPostPage() {
@@ -30,6 +31,9 @@ export function BlogPostPage() {
   }
 
   const seo = getBlogPostSeo(post);
+  const related = (post.relatedSlugs ?? [])
+    .map((relatedSlug) => BLOG_POSTS.find((item) => item.slug === relatedSlug))
+    .filter((item): item is (typeof BLOG_POSTS)[number] => Boolean(item));
 
   return (
     <>
@@ -45,9 +49,18 @@ export function BlogPostPage() {
           </Link>
           <header className="mb-8">
             <p className="text-xs text-slate-500 mb-1">
-              Published on{' '}
+              Published{' '}
               <time dateTime={`${post.publishedAt}T00:00:00+05:30`}>
                 {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+              {' · '}
+              Updated{' '}
+              <time dateTime={`${post.updatedAt}T00:00:00+05:30`}>
+                {new Date(post.updatedAt).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
@@ -69,17 +82,50 @@ export function BlogPostPage() {
                 {section.heading ? (
                   <h2 className="text-base font-semibold mb-2.5">{section.heading}</h2>
                 ) : null}
-                {section.paragraphs.map((paragraph, pIndex) => (
+                {section.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className={`text-[0.9rem] text-slate-400 leading-relaxed${pIndex > 0 ? ' mt-2.5' : ''}`}
+                    className="text-[0.9rem] text-slate-400 leading-relaxed mt-2.5 first:mt-0"
                   >
-                    {paragraph}
+                    {renderLinkedText(paragraph)}
                   </p>
                 ))}
               </section>
             ))}
+            <p className="mt-8 pt-6 border-t border-white/[0.06] text-sm text-slate-400">
+              Next step:{' '}
+              <Link to="/#pricing" className="text-white underline underline-offset-2">
+                Mentora pricing
+              </Link>{' '}
+              ·{' '}
+              <Link to="/use-cases" className="text-white underline underline-offset-2">
+                Use cases
+              </Link>{' '}
+              ·{' '}
+              <Link to="/#download" className="text-white underline underline-offset-2">
+                Download
+              </Link>
+            </p>
           </div>
+          {related.length > 0 ? (
+            <aside className="mt-10">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
+                Related guides
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {related.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      to={`/blog/${item.slug}`}
+                      className="text-sm text-slate-300 hover:text-white underline underline-offset-2"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
         </article>
       </main>
       <Footer />

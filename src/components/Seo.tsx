@@ -60,7 +60,7 @@ export function Seo({ page, jsonLd }: SeoProps) {
       upsertMeta('name', 'keywords', page.keywords);
     }
 
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', page.ogType ?? 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME_FULL);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', page.description);
@@ -68,7 +68,7 @@ export function Seo({ page, jsonLd }: SeoProps) {
     upsertMeta('property', 'og:image', imageUrl);
     upsertMeta('property', 'og:locale', 'en_IN');
 
-    upsertMeta('name', 'twitter:card', 'summary');
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', page.description);
     upsertMeta('name', 'twitter:image', imageUrl);
@@ -90,7 +90,7 @@ export function Seo({ page, jsonLd }: SeoProps) {
     return () => {
       scripts.forEach((script) => script.remove());
     };
-  }, [canonicalUrl, imageUrl, jsonLd, page.description, page.keywords, page.noindex, title]);
+  }, [canonicalUrl, imageUrl, jsonLd, page.description, page.keywords, page.noindex, page.ogType, title]);
 
   return null;
 }

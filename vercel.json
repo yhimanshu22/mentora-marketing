@@ -89,5 +89,10 @@
       "permanent": true
     }
   ],
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|llms\\.txt|markdown/|.*\\.md).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

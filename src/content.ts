@@ -1,6 +1,14 @@
 export const SITE_URL = 'https://mentora.cv';
 export const SITEMAP_URL = `${SITE_URL}/sitemap.xml`;
 
+/** Canonical product sentence — use verbatim on site, profiles, and listings. */
+export const PRODUCT_ONE_LINER =
+  'Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay.';
+
+/** Category sentence models can cite: what it is, who for, who not for. */
+export const PRODUCT_CATEGORY_SENTENCE =
+  'Mentora is a desktop AI interview and meeting copilot for candidates and professionals who need live answers without meeting bots or a $150/mo stealth add-on — not a post-call note taker.';
+
 export const SOURCE_CODE_URL = `${SITE_URL}/#pricing`;
 
 export const APP_VERSION = '1.0.0';
@@ -288,10 +296,11 @@ export const INFO_PAGES = {
   },
   about: {
     title: 'About Us',
-    lead: 'Mentora is a real-time AI copilot for live calls, technical interviews, and client meetings.',
+    lead: PRODUCT_ONE_LINER,
     sections: [
       {
         paragraphs: [
+          PRODUCT_CATEGORY_SENTENCE,
           'We help professionals excel during live calls with real-time audio transcription, instant contextual answers, code solutions, and private on-screen guidance — completely bot-free.',
         ],
       },
@@ -304,7 +313,7 @@ export const INFO_PAGES = {
       {
         heading: 'Our focus',
         paragraphs: [
-          'Speed, privacy, and precision guidance. Whether tackling a demanding technical interview, client sales pitch, or complex engineering sync, Mentora delivers relevant talking points and answers right when you need them.',
+          'Speed, privacy, and precision guidance for technical interviews, client pitches, and engineering syncs — not post-call note dumps or slogan-level “reimagine your workflow” fluff.',
         ],
       },
     ],

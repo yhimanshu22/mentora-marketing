@@ -12,6 +12,7 @@ import { AuthProvider } from '../src/auth/AuthContext';
 import { AppRoutes } from '../src/AppRoutes';
 import { FOOTER_LEGAL_LINKS } from '../src/content';
 import { getBlogPost } from '../src/content/blog';
+import { getUseCase } from '../src/content/useCases';
 import { getPrerenderRoutes } from '../src/routes';
 import { getGoogleClientId } from '../src/lib/google';
 import {
@@ -24,8 +25,10 @@ import {
   faqJsonLd,
   formatTitle,
   getBlogPostSeo,
+  getUseCaseSeo,
   homeJsonLd,
   infoPageJsonLd,
+  useCaseJsonLd,
   type PageSeo,
 } from '../src/seo';
 
@@ -75,6 +78,34 @@ function getSeoForPath(path: string): {
     return { page, jsonLd: [blogPostJsonLd(post)] };
   }
 
+  if (path === '/use-cases') {
+    return {
+      page: {
+        title: 'Mentora Use Cases — Coding Interviews, Sales Calls, System Design',
+        description:
+          'Narrow Mentora use cases: coding interview copilot, bot-free sales call assistant, and system design interview AI with screen-share privacy.',
+        path: '/use-cases',
+        keywords:
+          'Mentora use cases, coding interview copilot, sales call AI, system design interview assistant',
+      },
+      jsonLd: [],
+    };
+  }
+
+  const useCaseMatch = path.match(/^\/use-cases\/([^/]+)$/);
+  if (useCaseMatch) {
+    const slug = useCaseMatch[1];
+    if (!getUseCase(slug)) {
+      throw new Error(`Unknown use-case slug in route: ${path}`);
+    }
+    const page = getUseCaseSeo(slug);
+    const jsonLd = useCaseJsonLd(slug);
+    if (!page) {
+      throw new Error(`Missing SEO for use-case: ${path}`);
+    }
+    return { page, jsonLd: jsonLd ? [jsonLd] : [] };
+  }
+
   const infoLink = FOOTER_LEGAL_LINKS.find((link) => link.to === path);
   if (infoLink) {
     const page = PAGE_SEO[infoLink.pageId];
@@ -119,14 +150,15 @@ function injectHead(html: string, page: PageSeo, jsonLd: Record<string, unknown>
     );
   }
 
+  const ogType = page.ogType ?? 'website';
   const ogTags = [
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:site_name" content="${SITE_NAME_FULL}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${image}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,

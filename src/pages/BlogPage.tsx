@@ -24,8 +24,9 @@ export function BlogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">
             {BLOG_POSTS.map((post) => (
               <article key={post.slug} className={`${glassCard} p-6 flex flex-col min-w-0`}>
-                <time className="text-xs text-slate-500 mb-2" dateTime={post.publishedAt}>
-                  {new Date(post.publishedAt).toLocaleDateString('en-IN', {
+                <time className="text-xs text-slate-500 mb-2" dateTime={post.updatedAt}>
+                  Updated{' '}
+                  {new Date(post.updatedAt).toLocaleDateString('en-IN', {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',

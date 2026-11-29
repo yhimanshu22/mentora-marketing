@@ -3,8 +3,10 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   publishedAt: string;
+  updatedAt: string;
   readMinutes: number;
   keywords: string;
+  relatedSlugs?: readonly string[];
   sections: readonly { heading?: string; paragraphs: readonly string[] }[];
 };
 
@@ -13,57 +15,64 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'mentora-vs-cluely-ai-pricing-comparison',
     title: 'Mentora vs Cluely AI: Features, Privacy & Pricing',
     excerpt:
-      'Compare Mentora vs Cluely AI for live calls. Discover why Mentora offers full screen-share undetectability at $1 instead of Cluely’s $149.99/mo subscription.',
+      'Which is better, Mentora or Cluely? Honest tradeoffs on pricing, screen-share privacy, and latency — with when Cluely still wins.',
     publishedAt: '2026-06-25',
-    readMinutes: 7,
+    updatedAt: '2026-06-28',
+    readMinutes: 8,
     keywords:
       'Mentora vs Cluely, Cluely AI alternatives, Cluely pricing, undetectable interview assistant, Cluely vs Mentora, live call copilot comparison, stealth AI copilot, screen share invisible HUD, LeetCode AI assistant, technical interview copilot',
+    relatedSlugs: [
+      'top-cluely-alternatives-live-ai-copilots',
+      'hide-mode-screen-share-meetings',
+      'automated-meeting-notes-action-items-guide',
+    ],
     sections: [
       {
+        heading: 'Which is better, Mentora or Cluely?',
         paragraphs: [
-          'Real-time AI copilots have transformed high-stakes remote conversations, from demanding technical interviews to enterprise sales presentations. Both Cluely and Mentora provide on-screen AI guidance by listening to live audio and parsing desktop context. However, their pricing structure, feature accessibility, and privacy models differ dramatically.',
-          'If you are evaluating whether to subscribe to Cluely or choose an alternative like Mentora, here is an objective breakdown of features, detection protection, and cost.',
+          'For most candidates and solo professionals, Mentora is the better pick: screen-share invisibility is included from $1, transcription targets sub-second latency, and you are not locked into a $149.99/mo “undetectability” tier. Cluely can still win if you already live in their ecosystem, need their specific sales workflow integrations, or your team is standardized on Cluely already.',
+          'Both tools listen to live audio and show on-screen guidance. The real decision is price for privacy, latency, and whether you want resume-grounded answers without a meeting bot. See also [top Cluely alternatives](/blog/top-cluely-alternatives-live-ai-copilots) and [Mentora pricing](/#pricing).',
         ],
       },
       {
         heading: 'Pricing breakdown: Mentora vs Cluely',
         paragraphs: [
-          'The most glaring difference between the two platforms lies in how privacy and undetectability are monetized:',
-          '• Cluely Pricing: Cluely offers a basic free tier with strict rate limits, a Pro plan at $19.99/month, and locks its critical "Undetectability" / screen share protection behind an expensive "Pro + Undetectability" tier priced at $149.99/month ($1,799+ per year).',
-          '• Mentora Pricing: Mentora believes that screen-share privacy is an essential baseline, not an enterprise upcharge. Full native OS window content protection is included across every tier—starting with Starter at just $1 (15 credits), Pro at $20/month (600 credits), and Ultimate at $50/month (1,500 credits).',
-          'For candidates preparing for a 2-4 week interview cycle, paying $149.99/mo for Cluely is prohibitively expensive compared to testing Mentora for $1.',
+          'The most glaring difference is how privacy and undetectability are monetized (as of June 2026):',
+          '• Cluely Pricing: free tier with rate limits, Pro around $19.99/month, and critical screen-share undetectability often gated behind a Pro + Undetectability tier priced around $149.99/month.',
+          '• Mentora Pricing: native OS window content protection on every tier — Starter $1 (15 credits), Pro $20/month (600 credits), Ultimate $50/month (1,500 credits), Magic $95/month (4,000 credits).',
+          'For a 2–4 week interview cycle, $149.99/mo for stealth alone is usually the wrong spend versus validating Mentora for $1.',
         ],
       },
       {
-        heading: 'Screen share privacy: Window protection vs paid add-on',
+        heading: 'Screen share privacy: included vs paid add-on',
         paragraphs: [
-          'In virtual meetings (Zoom, Microsoft Teams, Google Meet), screen sharing is routine. If your AI assistant appears on the shared screen, it ruins your presentation or technical screen.',
-          'Cluely restricts screen share invisibility to its $149.99/mo package. In contrast, Mentora leverages native OS-level window affinity APIs on both Windows and macOS out of the box. Mentora’s floating HUD remains completely invisible to screen recorders, attendees, and capture software on all tiers without extra fees.',
+          'In Zoom, Teams, or Meet, if your AI window appears on the shared screen, the interview or demo is compromised.',
+          'Cluely commonly restricts full screen-share invisibility to its top paid package. Mentora uses native OS window affinity on Windows and macOS so the HUD stays off screen shares on all plans. Details: [screen share privacy guide](/blog/hide-mode-screen-share-meetings).',
         ],
       },
       {
-        heading: 'Audio capture: Bot-free vs meeting bots',
+        heading: 'Audio capture: bot-free on both sides',
         paragraphs: [
-          'Neither tool forces an intrusive third-party bot to join the call room. Both capture system audio locally, ensuring other participants receive zero bot notifications. However, Mentora pairs direct OS loopback capture with Groq Whisper for ultra-low sub-second latency (under 800ms), giving you answers while the question is still being spoken.',
+          'Neither Mentora nor Cluely needs an intrusive third-party bot in the call room. Mentora pairs OS loopback capture with Groq Whisper for sub-second transcripts so answers can arrive while the question is still being spoken. Compare approaches in [native audio vs meeting bots](/blog/automated-meeting-notes-action-items-guide).',
         ],
       },
       {
         heading: 'Context grounding & resume awareness',
         paragraphs: [
-          'Cluely allows document uploads (up to 3 files on free, more on Pro). Mentora lets you create unlimited custom profiles, uploading your full resume, project documentation, code repositories, or company playbooks. When an interviewer asks about your past experience or system design trade-offs, Mentora grounds its suggestions in your actual work history rather than generic textbook answers.',
+          'Cluely supports document uploads with plan-based limits. Mentora supports unlimited custom profiles — resume, project docs, playbooks — so answers sound like your experience, not a generic textbook. For coding screens, pair this with [Screenshot Assist](/blog/screenshot-assist-meeting-summarisation).',
         ],
       },
       {
         heading: 'Self-hosting & source code option',
         paragraphs: [
-          'For corporate teams, privacy advocates, and engineers with strict compliance rules, Mentora offers a one-time purchase ($499) for the complete desktop and web source code. Cluely does not offer a self-hostable source code license.',
+          'Mentora offers a one-time $499 full source license for teams that need self-hosting. Cluely does not offer an equivalent self-hostable source license.',
         ],
       },
       {
-        heading: 'Verdict: Which should you choose?',
+        heading: 'Honest recommendation',
         paragraphs: [
-          'Choose Cluely if you are already locked into their ecosystem and do not mind paying $149.99/month for screen invisibility.',
-          'Choose Mentora if you want sub-second latency, full screen-share invisibility included on all plans, resume-grounded answers, and the ability to get started immediately for just $1.',
+          'Choose Cluely if your org already standardized on it or you need a Cluely-specific integration Mentora does not offer yet.',
+          'Choose Mentora if you want included screen-share invisibility, credit-based pricing from $1, resume-grounded live answers, and a [coding interview workflow](/use-cases/coding-interview-copilot) you can run without an ops hire.',
         ],
       },
     ],
@@ -72,51 +81,60 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'top-cluely-alternatives-live-ai-copilots',
     title: 'Top Cluely AI Alternatives for Live Calls & Interviews',
     excerpt:
-      'Explore the top Cluely AI alternatives for live calls and technical interviews. Compare screen share privacy, real-time audio latency, and transparent pricing.',
+      'Best Cluely alternatives in 2026 for live calls and interviews — compared on screen privacy, latency, and price.',
     publishedAt: '2026-06-24',
-    readMinutes: 6,
+    updatedAt: '2026-06-28',
+    readMinutes: 7,
     keywords:
       'Cluely alternatives, Cluely AI competitors, interview copilot alternatives, best live call AI, Mentora vs Final Round AI, live interview assistant, undetectable AI overlay, bot-free audio transcription, LeetCode assistant, coding interview copilot',
+    relatedSlugs: [
+      'mentora-vs-cluely-ai-pricing-comparison',
+      'ai-meeting-assistant-summarisation-guide',
+      'hide-mode-screen-share-meetings',
+    ],
     sections: [
       {
+        heading: 'What are the best Cluely alternatives for live AI copilots?',
         paragraphs: [
-          'While Cluely popularized the concept of real-time desktop AI assistance for sales calls and meetings, its $149.99/month price tag for screen share privacy has prompted many professionals to search for more affordable, flexible alternatives. Whether you are facing technical coding interviews, sales discovery calls, or panel presentations, here are the top Cluely alternatives in 2026.',
+          'The best Cluely alternatives in 2026 are Mentora (best overall for price + stealth), Final Round AI (interview practice focus), sales-specific overlays like Littlebird/Backdrop, and post-call tools like Granola or Fathom if you only need notes. Mentora wins for most buyers who need live answers with screen-share privacy included under $50/mo.',
+          'Cluely popularized desktop AI assistance, but a ~$149.99/mo stealth tier pushes many people to compare options. Full [Mentora vs Cluely breakdown](/blog/mentora-vs-cluely-ai-pricing-comparison).',
         ],
       },
       {
-        heading: '1. Mentora AI — Best Overall Cluely Alternative',
+        heading: '1. Mentora AI — Best overall Cluely alternative',
         paragraphs: [
-          'Mentora is engineered specifically as a native desktop AI copilot for Windows and macOS. It captures system audio with sub-second latency and displays contextual talking points, algorithms, and answers in a floating HUD.',
-          'Key Advantages over Cluely:',
-          '• Screen share privacy included on all plans (no $149.99/mo gatekeeping).',
-          '• Test everything with Starter for just $1 (15 credits).',
-          '• Profile-grounded answers: upload your resume or sales playbook for authentic responses.',
-          '• Visual Screenshot Assist for coding screens (LeetCode, system architecture, database diagrams).',
-          '• One-time full source code purchase available ($499) for complete data sovereignty.',
+          'Mentora is a native desktop AI copilot for Windows and macOS with sub-second audio capture and a floating HUD for talking points, algorithms, and answers.',
+          'Why it beats Cluely for most buyers:',
+          '• Screen share privacy included on all plans (no $149.99/mo gate).',
+          '• Starter at $1 (15 credits) to test on a real call.',
+          '• Profile-grounded answers from your resume or sales playbook.',
+          '• Screenshot Assist for LeetCode and architecture diagrams.',
+          '• Optional $499 full source purchase for data sovereignty.',
+          'Narrow use cases: [coding interviews](/use-cases/coding-interview-copilot), [sales calls](/use-cases/sales-call-copilot).',
         ],
       },
       {
         heading: '2. Final Round AI',
         paragraphs: [
-          'Final Round AI is one of the earliest interview copilots on the market, offering specialized mock interview practice and live coding assistance. However, it suffers from aggressive subscription auto-renewals, high monthly fees ($90–$150+/month), and rigid lock-in periods, making it less attractive for candidates with short interview timelines.',
+          'Final Round AI is strong for mock interviews and coding practice. It often loses on price (commonly $90–$150+/mo) and lock-in for candidates with a short interview window. Prefer Mentora when you need live stealth overlay during real screens, not only practice mode.',
         ],
       },
       {
         heading: '3. Littlebird & Backdrop AI',
         paragraphs: [
-          'For dedicated B2B sales teams, tools like Littlebird and Backdrop focus heavily on live objection handling and CRM syncing during customer discovery calls. While strong for revenue reps, they lack the technical coding support, resume customization, and flexible credit pricing found in Mentora.',
+          'These lean into B2B sales objection handling and CRM sync. Choose them when Salesforce workflow is the product. Choose Mentora when you need technical + sales live guidance with transparent credits and no meeting bot.',
         ],
       },
       {
         heading: '4. Granola & Fathom',
         paragraphs: [
-          'If you only need post-call notes and do not require live on-screen assistance or interview answers during the conversation, Granola (bot-free notepad) and Fathom (meeting recorder) are solid choices for passive documentation.',
+          'Excellent when you only need post-call notes. They are not live interview copilots. If your job is answering while the interviewer is still talking, you want Mentora — see [native audio vs bots](/blog/automated-meeting-notes-action-items-guide).',
         ],
       },
       {
         heading: 'Summary recommendation',
         paragraphs: [
-          'For professionals who need real-time, on-screen guidance during live calls without paying hundreds of dollars each month, Mentora represents the modern benchmark in speed, discretion, and value.',
+          'Need live on-screen guidance without paying hundreds per month? Start with Mentora on [pricing](/#pricing), then read the [privacy overlay guide](/blog/hide-mode-screen-share-meetings) before your next shared-screen round.',
         ],
       },
     ],
@@ -125,34 +143,41 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'ai-meeting-assistant-summarisation-guide',
     title: 'Real-Time AI Copilots: Live Call & Interview Guide',
     excerpt:
-      'Learn how a real-time AI copilot captures system audio, transcribes live conversations with sub-second speed, and delivers context-aware talking points.',
+      'How a real-time AI copilot captures system audio, transcribes live conversation, and streams context-aware talking points.',
     publishedAt: '2026-06-10',
+    updatedAt: '2026-06-28',
     readMinutes: 6,
     keywords:
       'real-time AI copilot, live interview assistant, call copilot, AI meeting guidance, Groq Whisper transcription',
+    relatedSlugs: [
+      'automated-meeting-notes-action-items-guide',
+      'screenshot-assist-meeting-summarisation',
+      'top-cluely-alternatives-live-ai-copilots',
+    ],
     sections: [
       {
+        heading: 'What does a real-time AI copilot do on a live call?',
         paragraphs: [
-          'High-stakes remote conversations—technical screens, system design interviews, client negotiations, and leadership syncs—move fast. An AI copilot like Mentora captures system audio in real time, generates sub-second live transcripts, and streams contextual talking points and solutions directly to your screen.',
+          'A real-time AI copilot listens to live system audio, transcribes with low latency, and streams talking points or code hints onto a private desktop overlay while the conversation is still happening. Mentora does this bot-free on Windows and macOS for interviews, sales calls, and technical screens.',
+          'High-stakes remote conversations move too fast for post-call summaries alone. You need answers during the question — then optional notes after. Compare tools in [Cluely alternatives](/blog/top-cluely-alternatives-live-ai-copilots).',
         ],
       },
       {
         heading: 'Why real-time transcription transforms live call performance',
         paragraphs: [
-          'Live transcription ensures you never miss a multi-part question or technical specification. Mentora uses high-speed speech-to-text models like Groq Whisper so you can follow verbatim discussions with sub-second latency directly on your desktop.',
-          'This provides an immediate safety net during panel interviews, noisy calls, or high-pressure executive questions.',
+          'Live transcription means you never lose a multi-part question. Mentora uses high-speed speech-to-text (Groq Whisper on supported setups) so you can follow verbatim discussion with sub-second latency.',
         ],
       },
       {
         heading: 'From raw conversation to contextual answers',
         paragraphs: [
-          'Rather than giving generic boilerplate answers, Mentora synthesizes your uploaded background (resume, portfolio, documentation) to deliver personalized talking points and code solutions that match your actual experience.',
+          'Upload your resume, portfolio, or playbook. Mentora grounds suggestions in your background instead of generic boilerplate. For visual prompts, use [Screenshot Assist](/blog/screenshot-assist-meeting-summarisation).',
         ],
       },
       {
         heading: '100% bot-free and private',
         paragraphs: [
-          'Traditional meeting tools send an invasive bot into the call. Mentora runs locally on your desktop (Windows & macOS), processing system audio directly without any bot invites or attendee notifications.',
+          'Traditional meeting AI sends a bot into the room. Mentora captures system audio locally with no bot invite. Deep dive: [native audio vs cloud bots](/blog/automated-meeting-notes-action-items-guide). Try it from [pricing](/#pricing).',
         ],
       },
     ],
@@ -161,28 +186,34 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'hide-mode-screen-share-meetings',
     title: 'Screen Share Privacy: Invisible AI Overlays for Zoom & Teams',
     excerpt:
-      'Learn how native OS window content protection lets you reference live AI answers, code hints, and talking points without leaking to shared screens or attendees.',
+      'How native OS window protection keeps live AI answers off Zoom, Meet, and Teams screen shares.',
     publishedAt: '2026-06-12',
+    updatedAt: '2026-06-28',
     readMinutes: 5,
     keywords:
       'screen share privacy, invisible AI overlay, Zoom screen share hide, interview copilot privacy, undetectable AI assistant',
+    relatedSlugs: [
+      'mentora-vs-cluely-ai-pricing-comparison',
+      'screenshot-assist-meeting-summarisation',
+      'ai-meeting-assistant-summarisation-guide',
+    ],
     sections: [
       {
+        heading: 'How do you keep an AI overlay invisible during screen share?',
         paragraphs: [
-          'When presenting slides, demonstrating code in your IDE, or sharing a browser window during technical interviews, keeping your AI assistant private is critical. If your assistant window appears on the shared screen, it can compromise the entire conversation.',
+          'Use an assistant with native OS window content protection — Mentora keeps the HUD on your physical display only while you share Zoom, Meet, Teams, or an IDE window. Competitors often charge ~$149.99/mo for the same class of stealth; Mentora includes it on every plan including $1 Starter (as of June 2026).',
         ],
       },
       {
         heading: 'How native window content protection works',
         paragraphs: [
-          'Mentora uses native OS window affinity and content protection designed to keep the assistant overlay visible only on your personal display. While sharing an application or full screen on Zoom, Microsoft Teams, or Google Meet, your private talking points and live answers remain protected.',
-          'This enables you to maintain a persistent HUD over your IDE, browser, or slide deck without fear of broadcasting your notes to other attendees.',
+          'Mentora uses OS window affinity so the assistant stays visible only on your monitor. You can keep a persistent HUD over your IDE, browser, or slides without broadcasting notes to attendees.',
         ],
       },
       {
-        heading: 'Why other tools charge $150/mo for this feature',
+        heading: 'Why other tools charge ~$150/mo for this feature',
         paragraphs: [
-          'Competitors like Cluely lock screen-share undetectability behind their top-tier $149.99/mo plan. Mentora includes native window protection across every single plan—including our $1 Starter tier.',
+          'Stealth is treated as an upsell elsewhere. Mentora treats it as baseline. Pair privacy with the [Mentora vs Cluely comparison](/blog/mentora-vs-cluely-ai-pricing-comparison) before you renew a stealth add-on.',
         ],
       },
     ],
@@ -191,28 +222,34 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'screenshot-assist-meeting-summarisation',
     title: 'Visual Screenshot Assist: Solving Code & Architecture Live',
     excerpt:
-      'Capture LeetCode problems, system architecture diagrams, and SQL schemas with OCR to instantly receive optimal algorithms, hints, and technical trade-offs.',
+      'Capture LeetCode problems and architecture diagrams with OCR to get algorithms and trade-offs in real time.',
     publishedAt: '2026-06-16',
+    updatedAt: '2026-06-28',
     readMinutes: 5,
     keywords:
       'screenshot assist AI, live coding assistant, LeetCode copilot, system design OCR, technical interview AI',
+    relatedSlugs: [
+      'ai-meeting-assistant-summarisation-guide',
+      'hide-mode-screen-share-meetings',
+      'mentora-vs-cluely-ai-pricing-comparison',
+    ],
     sections: [
       {
+        heading: 'How do you solve on-screen coding problems with an AI copilot?',
         paragraphs: [
-          'Technical interviews rarely rely solely on spoken questions. Interviewers frequently paste coding problems in CoderPad, share architecture diagrams on Miro, or present database schemas on screen. Visual OCR capture bridges the gap between what is spoken and what is shown.',
+          'Capture the problem region with Mentora Screenshot Assist: OCR reads LeetCode, CoderPad, or Miro diagrams, then streams structure, algorithms, and edge cases to your private HUD — while [screen share privacy](/blog/hide-mode-screen-share-meetings) keeps the overlay off the broadcast.',
         ],
       },
       {
         heading: 'Instant context from visual problems',
         paragraphs: [
-          'With a quick hotkey, Mentora captures selected screen regions—such as a complex algorithmic prompt or data pipeline diagram—and uses multimodal vision models to extract data, formulate optimal approaches, and outline edge cases.',
-          'This gives you a clear structural outline before you write your first line of code.',
+          'A hotkey captures selected screen regions — algorithmic prompts or data pipeline diagrams — and multimodal models extract the prompt so you outline before typing. Built for [coding interviews](/use-cases/coding-interview-copilot) and [system design rounds](/use-cases/system-design-interview-assistant).',
         ],
       },
       {
         heading: 'Accelerating technical confidence',
         paragraphs: [
-          'Whether you are solving LeetCode hard problems, debugging live code with a team, or explaining microservices trade-offs, visual intelligence ensures you contribute decisively without freezing.',
+          'Whether you are on LeetCode-hard screens, live debugging, or microservices trade-offs, visual context stops the freeze. Start from [Mentora pricing](/#pricing).',
         ],
       },
     ],
@@ -221,29 +258,36 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'automated-meeting-notes-action-items-guide',
     title: 'Native Audio Capture vs Cloud Meeting Bots Compared',
     excerpt:
-      'Compare native desktop audio loopback capture vs cloud bots for live calls. Understand latency bottlenecks, security risks, and why bot-free capture wins.',
+      'Native desktop audio loopback vs cloud meeting bots — latency, privacy, and when each wins.',
     publishedAt: '2026-06-22',
+    updatedAt: '2026-06-28',
     readMinutes: 5,
     keywords:
       'native audio capture vs meeting bots, bot-free meeting recorder, private AI call assistant, Groq STT',
+    relatedSlugs: [
+      'ai-meeting-assistant-summarisation-guide',
+      'top-cluely-alternatives-live-ai-copilots',
+      'mentora-vs-cluely-ai-pricing-comparison',
+    ],
     sections: [
       {
+        heading: 'What is the difference between native audio capture and meeting bots?',
         paragraphs: [
-          'The first generation of meeting AI relied on cloud bots joining Zoom or Teams rooms. While suitable for simple calendar note-taking, this approach fails in high-stakes live calls where latency and privacy are paramount.',
+          'Meeting bots join Zoom/Teams as participants and upload audio to the cloud — fine for after-the-fact notes, poor for live guidance (often 5–15s delay plus social friction). Native capture (Mentora) reads system audio on your machine with sub-second latency and zero bot invites. Choose bots for archive-only notes; choose Mentora when answers must arrive during the question.',
         ],
       },
       {
         heading: 'The three flaws of meeting bots',
         paragraphs: [
-          '1. Social friction: Asking an interviewer or client for permission to admit an AI bot creates immediate awkwardness.',
-          '2. Latency delay: Cloud bots upload audio chunks to remote servers, causing 5-15 second delays that make live conversational guidance impossible.',
-          '3. Security policies: Many corporate firewalls and interview platforms explicitly block external bot accounts from joining.',
+          '1. Social friction: asking an interviewer to admit an AI bot creates awkwardness.',
+          '2. Latency: cloud chunking often adds multi-second delay — too slow for live copilots.',
+          '3. Security policies: many firms and interview platforms block external bots.',
         ],
       },
       {
         heading: 'The native desktop advantage with Mentora',
         paragraphs: [
-          'Mentora runs locally on Windows and macOS, capturing audio from your sound card directly via loopback. Latency drops below 1 second, zero bots join the room, and your guidance remains confidential.',
+          'Mentora runs on Windows and macOS, captures loopback audio locally, and keeps guidance confidential. Continue with the [live copilot guide](/blog/ai-meeting-assistant-summarisation-guide) or [download Mentora](/#download).',
         ],
       },
     ],

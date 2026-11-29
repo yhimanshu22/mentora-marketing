@@ -3,12 +3,14 @@ import {
   CONTACT_PHONE,
   FOOTER_LEGAL_LINKS,
   PRIMARY_DOWNLOAD_URL,
+  PRODUCT_ONE_LINER,
   SITE_URL,
   SUBSCRIPTION_PLANS,
 } from './content';
 import type { BlogPost } from './content/blog';
 import { BLOG_POSTS } from './content/blog';
 import { FAQ_ITEMS } from './content/faq';
+import { USE_CASES } from './content/useCases';
 import { getPrerenderRoutes } from './routes';
 
 export { getPrerenderRoutes };
@@ -25,7 +27,8 @@ export type SeoPageId =
   | 'login'
   | 'billing'
   | 'billingSuccess'
-  | (typeof FOOTER_LEGAL_LINKS)[number]['pageId'];
+  | (typeof FOOTER_LEGAL_LINKS)[number]['pageId']
+  | `use-case:${(typeof USE_CASES)[number]['slug']}`;
 
 export type PageSeo = {
   title: string;
@@ -33,6 +36,7 @@ export type PageSeo = {
   path: string;
   keywords?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
 };
 
 const HOME_KEYWORDS = [
@@ -61,11 +65,10 @@ const HOME_KEYWORDS = [
   'audio loopback transcription AI',
 ].join(', ');
 
-export const PAGE_SEO: Record<SeoPageId, PageSeo> = {
+export const PAGE_SEO = {
   home: {
     title: 'Mentora — Real-Time AI Copilot for Live Calls & Interviews',
-    description:
-      'Mentora is a real-time AI copilot for live calls and interviews. Sub-second audio transcription, resume-grounded answers, and screen share invisible HUD.',
+    description: PRODUCT_ONE_LINER,
     path: '/',
     keywords: HOME_KEYWORDS,
   },
@@ -107,8 +110,7 @@ export const PAGE_SEO: Record<SeoPageId, PageSeo> = {
   },
   about: {
     title: 'About Mentora — Real-Time AI Copilot & Call Assistant',
-    description:
-      'Learn about Mentora, the native desktop AI copilot for live calls and interviews with sub-second transcription and screen-share invisible overlay.',
+    description: PRODUCT_ONE_LINER,
     path: '/about',
     keywords: 'about Mentora, real-time AI copilot, live interview assistant, call copilot company',
   },
@@ -133,7 +135,18 @@ export const PAGE_SEO: Record<SeoPageId, PageSeo> = {
     path: '/terms-of-service',
     keywords: 'Mentora terms of service, user agreement, acceptable use',
   },
-};
+  ...Object.fromEntries(
+    USE_CASES.map((useCase) => [
+      `use-case:${useCase.slug}`,
+      {
+        title: `${useCase.title} | Mentora`,
+        description: useCase.excerpt,
+        path: `/use-cases/${useCase.slug}`,
+        keywords: useCase.keywords,
+      } satisfies PageSeo,
+    ]),
+  ),
+} as Record<SeoPageId, PageSeo>;
 
 export function getSiteUrl(): string {
   const configured =
@@ -255,12 +268,19 @@ export function getBlogPostSeo(post: BlogPost): PageSeo {
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     keywords: post.keywords,
+    ogType: 'article',
   };
+}
+
+export function getUseCaseSeo(slug: string): PageSeo | undefined {
+  const key = `use-case:${slug}` as SeoPageId;
+  return PAGE_SEO[key];
 }
 
 export function blogPostJsonLd(post: BlogPost): Record<string, unknown> {
   const pageUrl = absoluteUrl(`/blog/${post.slug}`);
   const siteUrl = getSiteUrl();
+  const modified = post.updatedAt ?? post.publishedAt;
 
   return {
     '@context': 'https://schema.org',
@@ -271,7 +291,7 @@ export function blogPostJsonLd(post: BlogPost): Record<string, unknown> {
         headline: post.title,
         description: post.excerpt,
         datePublished: `${post.publishedAt}T00:00:00+05:30`,
-        dateModified: `${post.publishedAt}T00:00:00+05:30`,
+        dateModified: `${modified}T00:00:00+05:30`,
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         author: {
           '@type': 'Organization',
@@ -294,6 +314,42 @@ export function blogPostJsonLd(post: BlogPost): Record<string, unknown> {
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog') },
           { '@type': 'ListItem', position: 3, name: post.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export function useCaseJsonLd(slug: string): Record<string, unknown> | null {
+  const useCase = USE_CASES.find((item) => item.slug === slug);
+  const page = getUseCaseSeo(slug);
+  if (!useCase || !page) {
+    return null;
+  }
+
+  const pageUrl = absoluteUrl(page.path);
+  const siteUrl = getSiteUrl();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.title,
+        description: page.description,
+        datePublished: `${useCase.publishedAt}T00:00:00+05:30`,
+        dateModified: `${useCase.updatedAt}T00:00:00+05:30`,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Use cases', item: absoluteUrl('/use-cases') },
+          { '@type': 'ListItem', position: 3, name: useCase.h1, item: pageUrl },
         ],
       },
     ],

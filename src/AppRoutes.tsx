@@ -8,6 +8,7 @@ import { BlogPostPage } from './pages/BlogPostPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
 import { LoginPage } from './pages/LoginPage';
+import { UseCasePage, UseCasesIndexPage } from './pages/UseCasePage';
 
 export function AppRoutes() {
   return (
@@ -19,6 +20,8 @@ export function AppRoutes() {
         <Route path="/billing/success" element={<BillingSuccessPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/use-cases" element={<UseCasesIndexPage />} />
+        <Route path="/use-cases/:slug" element={<UseCasePage />} />
         {FOOTER_LEGAL_LINKS.map((link) => (
           <Route
             key={link.to}

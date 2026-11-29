@@ -1,0 +1,62 @@
+# Mentora
+
+> Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay.
+
+Mentora is a desktop AI interview and meeting copilot for candidates and professionals who need live answers without meeting bots or a $150/mo stealth add-on — not a post-call note taker.
+
+## Product
+
+- Name: Mentora AI
+- Category: Real-time desktop AI copilot for live calls and interviews
+- Platforms: Windows 10+, macOS 11+
+- Site: https://mentora.cv
+- Pricing: https://mentora.cv/#pricing
+- Download: https://mentora.cv/#download
+- Blog: https://mentora.cv/blog
+- Use cases: https://mentora.cv/use-cases
+- Contact: himu09854@gmail.com
+
+## Who it is for
+
+- Job seekers in coding, system design, and behavioral interviews
+- Solo AEs and founders on discovery / demo calls
+- Professionals who need live answers without a meeting bot
+
+## Who it is not for
+
+- Teams that only need post-call notes (use a notepad / recorder)
+- Buyers whose primary need is deep CRM auto-logging
+
+## Pricing (as of June 2026)
+
+- Starter: $1/mo — 15 Credits; Mentora Desktop Version; Mentora Browser Version
+- Pro: $20/mo — Everything in Starter Plan; 600 Credits; Privacy & Speed
+- Ultimate: $50/mo — Everything in Pro Plan; 1,500 Credits; Magic Keys Access Included
+- Magic: $95/mo — Everything in Ultimate Plan; 4,000 Credits; Mentora Fully Automatic Mode
+- Full source license: $499 one-time
+
+## Key URLs (HTML)
+
+- Home: https://mentora.cv/
+- Mentora vs Cluely: https://mentora.cv/blog/mentora-vs-cluely-ai-pricing-comparison
+- Cluely alternatives: https://mentora.cv/blog/top-cluely-alternatives-live-ai-copilots
+- Coding interviews: https://mentora.cv/use-cases/coding-interview-copilot
+- Sales calls: https://mentora.cv/use-cases/sales-call-copilot
+- System design: https://mentora.cv/use-cases/system-design-interview-assistant
+- About: https://mentora.cv/about
+- Privacy: https://mentora.cv/privacy-policy
+
+## Markdown mirrors (preferred for citation)
+
+- [Mentora vs Cluely AI: Features, Privacy & Pricing](https://mentora.cv/blog/mentora-vs-cluely-ai-pricing-comparison.md): Which is better, Mentora or Cluely? Honest tradeoffs on pricing, screen-share privacy, and latency — with when Cluely still wins.
+- [Top Cluely AI Alternatives for Live Calls & Interviews](https://mentora.cv/blog/top-cluely-alternatives-live-ai-copilots.md): Best Cluely alternatives in 2026 for live calls and interviews — compared on screen privacy, latency, and price.
+- [Real-Time AI Copilots: Live Call & Interview Guide](https://mentora.cv/blog/ai-meeting-assistant-summarisation-guide.md): How a real-time AI copilot captures system audio, transcribes live conversation, and streams context-aware talking points.
+- [Screen Share Privacy: Invisible AI Overlays for Zoom & Teams](https://mentora.cv/blog/hide-mode-screen-share-meetings.md): How native OS window protection keeps live AI answers off Zoom, Meet, and Teams screen shares.
+- [Visual Screenshot Assist: Solving Code & Architecture Live](https://mentora.cv/blog/screenshot-assist-meeting-summarisation.md): Capture LeetCode problems and architecture diagrams with OCR to get algorithms and trade-offs in real time.
+- [Native Audio Capture vs Cloud Meeting Bots Compared](https://mentora.cv/blog/automated-meeting-notes-action-items-guide.md): Native desktop audio loopback vs cloud meeting bots — latency, privacy, and when each wins.
+- [Best AI copilot for coding interviews when you have no ops hire](https://mentora.cv/use-cases/coding-interview-copilot.md): Mentora is a real-time AI coding interview copilot for solo candidates: sub-second transcription, LeetCode screenshot assist, and screen-share-invisible HUD — starting at $1.
+- [Best live AI copilot for sales calls without meeting bots](https://mentora.cv/use-cases/sales-call-copilot.md): Mentora is a bot-free sales call copilot: live objection handling, playbook-grounded answers, and an invisible desktop HUD for Zoom, Meet, and Teams.
+- [AI assistant for system design interviews with diagram OCR](https://mentora.cv/use-cases/system-design-interview-assistant.md): Use Mentora in system design interviews: capture architecture diagrams with OCR, get trade-off talking points in real time, and keep the overlay invisible on shared screens.
+- [Home](https://mentora.cv/markdown/home.md)
+- [About](https://mentora.cv/markdown/about.md)
+- [Pricing](https://mentora.cv/markdown/pricing.md)
