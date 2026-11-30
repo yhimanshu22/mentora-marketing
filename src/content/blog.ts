@@ -292,6 +292,49 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'screen-aware-ai-technical-interviews',
+    title: 'How to Use Screen-Aware AI in Technical Interviews',
+    excerpt:
+      'How screen-aware AI copilots work in technical interviews — screenshot OCR, undetected overlays for desktop screen sharing, and when Mentora fits.',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readMinutes: 6,
+    keywords:
+      'screen-aware AI technical interviews, undetected AI copilots for desktop screen sharing, interview screenshot AI, stealth overlay Zoom Meet',
+    relatedSlugs: [
+      'screenshot-assist-meeting-summarisation',
+      'hide-mode-screen-share-meetings',
+      'mentora-vs-cluely-ai-pricing-comparison',
+    ],
+    sections: [
+      {
+        heading: 'How do you use screen-aware AI in a technical interview?',
+        paragraphs: [
+          'Screen-aware AI means the copilot can read what is on your display (prompt, LeetCode board, architecture diagram) via screenshot OCR, then stream guidance in a private HUD while system audio is transcribed live. With Mentora: open the desktop app, load your resume profile, join Zoom/Meet/Teams without inviting a bot, capture the on-screen problem, and keep sharing only your IDE or whiteboard — the Mentora window stays off the shared screen via native OS protection.',
+          'This is the workflow behind searches like “interview screenshot AI” and “best undetected AI copilots for desktop screen sharing.”',
+        ],
+      },
+      {
+        heading: 'Best undetected AI copilots for desktop screen sharing',
+        paragraphs: [
+          'Prioritize tools that (1) use OS-level window exclusion rather than hope, (2) include stealth on the plan you will actually buy, and (3) keep latency under ~1s for live answers. Mentora includes screen-share invisibility on every tier from $1. Compare [Mentora vs Cluely](/vs/cluely) before paying for a gated stealth add-on. Deeper privacy notes: [hide mode guide](/blog/hide-mode-screen-share-meetings).',
+        ],
+      },
+      {
+        heading: 'Screenshot assist without exposing the HUD',
+        paragraphs: [
+          'Use Screenshot Assist when the interviewer pastes a problem or draws a diagram. Mentora OCRs the capture and returns structure, edge cases, or design trade-offs in the overlay. Pair with [coding interview](/for/coding-interviews-leetcode) or [system design](/for/system-design-interviews) pages for role-specific setup. Visual deep-dive: [Screenshot Assist](/blog/screenshot-assist-meeting-summarisation).',
+        ],
+      },
+      {
+        heading: 'When not to use screen-aware copilots',
+        paragraphs: [
+          'Follow employer and platform rules. Prefer practice-only tools when you are rehearsing alone. Choose Mentora when the live screen is the bottleneck and you need answers plus stealth — start at [pricing](/#pricing).',
+        ],
+      },
+    ],
+  },
 ] as const;
 
 export function getBlogPost(slug: string): BlogPost | undefined {

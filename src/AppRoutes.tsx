@@ -5,6 +5,8 @@ import { BillingPage } from './pages/BillingPage';
 import { BillingSuccessPage } from './pages/BillingSuccessPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
+import { ComparisonPage, ComparisonsIndexPage } from './pages/ComparisonPage';
+import { ForIndexPage, ForPage } from './pages/ForPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
 import { LoginPage } from './pages/LoginPage';
@@ -22,6 +24,10 @@ export function AppRoutes() {
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/use-cases" element={<UseCasesIndexPage />} />
         <Route path="/use-cases/:slug" element={<UseCasePage />} />
+        <Route path="/vs" element={<ComparisonsIndexPage />} />
+        <Route path="/vs/:slug" element={<ComparisonPage />} />
+        <Route path="/for" element={<ForIndexPage />} />
+        <Route path="/for/:slug" element={<ForPage />} />
         {FOOTER_LEGAL_LINKS.map((link) => (
           <Route
             key={link.to}

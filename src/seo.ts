@@ -9,7 +9,9 @@ import {
 } from './content';
 import type { BlogPost } from './content/blog';
 import { BLOG_POSTS } from './content/blog';
+import { COMPARISONS } from './content/comparisons';
 import { FAQ_ITEMS } from './content/faq';
+import { FOR_PAGES } from './content/forPages';
 import { USE_CASES } from './content/useCases';
 import { getPrerenderRoutes } from './routes';
 
@@ -28,7 +30,9 @@ export type SeoPageId =
   | 'billing'
   | 'billingSuccess'
   | (typeof FOOTER_LEGAL_LINKS)[number]['pageId']
-  | `use-case:${(typeof USE_CASES)[number]['slug']}`;
+  | `use-case:${(typeof USE_CASES)[number]['slug']}`
+  | `vs:${(typeof COMPARISONS)[number]['slug']}`
+  | `for:${(typeof FOR_PAGES)[number]['slug']}`;
 
 export type PageSeo = {
   title: string;
@@ -67,8 +71,10 @@ const HOME_KEYWORDS = [
 
 export const PAGE_SEO = {
   home: {
-    title: 'Mentora — Real-Time AI Copilot for Live Calls & Interviews',
-    description: PRODUCT_ONE_LINER,
+    title:
+      'Mentora — Real-Time AI Interview Assistant | Top Alternative to Cluely & Final Round AI',
+    description:
+      'Looking for a Cluely or Final Round AI alternative? Try Mentora: undetected transparent overlay, ultra-low latency audio, and zero monthly lock-in — real-time AI for live technical interviews.',
     path: '/',
     keywords: HOME_KEYWORDS,
   },
@@ -143,6 +149,28 @@ export const PAGE_SEO = {
         description: useCase.excerpt,
         path: `/use-cases/${useCase.slug}`,
         keywords: useCase.keywords,
+      } satisfies PageSeo,
+    ]),
+  ),
+  ...Object.fromEntries(
+    COMPARISONS.map((comparison) => [
+      `vs:${comparison.slug}`,
+      {
+        title: comparison.title,
+        description: comparison.excerpt,
+        path: `/vs/${comparison.slug}`,
+        keywords: comparison.keywords,
+      } satisfies PageSeo,
+    ]),
+  ),
+  ...Object.fromEntries(
+    FOR_PAGES.map((forPage) => [
+      `for:${forPage.slug}`,
+      {
+        title: `${forPage.title} | Mentora`,
+        description: forPage.excerpt,
+        path: `/for/${forPage.slug}`,
+        keywords: forPage.keywords,
       } satisfies PageSeo,
     ]),
   ),
@@ -277,6 +305,47 @@ export function getUseCaseSeo(slug: string): PageSeo | undefined {
   return PAGE_SEO[key];
 }
 
+export function getComparisonSeo(slug: string): PageSeo | undefined {
+  const key = `vs:${slug}` as SeoPageId;
+  return PAGE_SEO[key];
+}
+
+export function getForPageSeo(slug: string): PageSeo | undefined {
+  const key = `for:${slug}` as SeoPageId;
+  return PAGE_SEO[key];
+}
+
+function softwareApplicationNode(pageUrl: string): Record<string, unknown> {
+  const siteUrl = getSiteUrl();
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#software`,
+    name: SITE_NAME_FULL,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows 10+, macOS',
+    description: PAGE_SEO.home.description,
+    url: siteUrl,
+    downloadUrl: PRIMARY_DOWNLOAD_URL,
+    offers: SUBSCRIPTION_PLANS.map((plan) => ({
+      '@type': 'Offer',
+      name: plan.name,
+      url: plan.href,
+      price: plan.monthlyPrice ?? 0,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    })),
+    featureList: [
+      'Real-time meeting transcription',
+      'Profile-aware AI answers',
+      'Hide mode for screen sharing',
+      'Screenshot assist',
+      'Always-on-top desktop window',
+      'Streaming answers with OpenAI and Gemini',
+    ],
+    mainEntityOfPage: pageUrl,
+  };
+}
+
 export function blogPostJsonLd(post: BlogPost): Record<string, unknown> {
   const pageUrl = absoluteUrl(`/blog/${post.slug}`);
   const siteUrl = getSiteUrl();
@@ -374,6 +443,92 @@ export function blogListingJsonLd(): Record<string, unknown> {
       datePublished: post.publishedAt,
     })),
     isPartOf: { '@id': `${siteUrl}/#website` },
+  };
+}
+
+export function comparisonJsonLd(slug: string): Record<string, unknown> | null {
+  const comparison = COMPARISONS.find((item) => item.slug === slug);
+  const page = getComparisonSeo(slug);
+  if (!comparison || !page) {
+    return null;
+  }
+
+  const pageUrl = absoluteUrl(page.path);
+  const siteUrl = getSiteUrl();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.title,
+        description: page.description,
+        datePublished: `${comparison.publishedAt}T00:00:00+05:30`,
+        dateModified: `${comparison.updatedAt}T00:00:00+05:30`,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        inLanguage: 'en',
+      },
+      softwareApplicationNode(pageUrl),
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: comparison.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Comparisons', item: absoluteUrl('/vs') },
+          { '@type': 'ListItem', position: 3, name: comparison.h1, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
+
+export function forPageJsonLd(slug: string): Record<string, unknown> | null {
+  const forPage = FOR_PAGES.find((item) => item.slug === slug);
+  const page = getForPageSeo(slug);
+  if (!forPage || !page) {
+    return null;
+  }
+
+  const pageUrl = absoluteUrl(page.path);
+  const siteUrl = getSiteUrl();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.title,
+        description: page.description,
+        datePublished: `${forPage.publishedAt}T00:00:00+05:30`,
+        dateModified: `${forPage.updatedAt}T00:00:00+05:30`,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        inLanguage: 'en',
+      },
+      softwareApplicationNode(pageUrl),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'For', item: absoluteUrl('/for') },
+          { '@type': 'ListItem', position: 3, name: forPage.h1, item: pageUrl },
+        ],
+      },
+    ],
   };
 }
 

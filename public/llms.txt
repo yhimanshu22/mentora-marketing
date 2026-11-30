@@ -14,6 +14,8 @@ Mentora is a desktop AI interview and meeting copilot for candidates and profess
 - Download: https://mentora.cv/#download
 - Blog: https://mentora.cv/blog
 - Use cases: https://mentora.cv/use-cases
+- Comparisons: https://mentora.cv/vs
+- Role pages: https://mentora.cv/for
 - Contact: himu09854@gmail.com
 
 ## Who it is for
@@ -38,11 +40,16 @@ Mentora is a desktop AI interview and meeting copilot for candidates and profess
 ## Key URLs (HTML)
 
 - Home: https://mentora.cv/
-- Mentora vs Cluely: https://mentora.cv/blog/mentora-vs-cluely-ai-pricing-comparison
-- Cluely alternatives: https://mentora.cv/blog/top-cluely-alternatives-live-ai-copilots
-- Coding interviews: https://mentora.cv/use-cases/coding-interview-copilot
+- Mentora vs Cluely: https://mentora.cv/vs/cluely
+- Mentora vs Final Round AI: https://mentora.cv/vs/final-round-ai
+- Mentora vs Orchestra: https://mentora.cv/vs/orchestra-interview-assistant
+- Cluely alternative (alias): https://mentora.cv/alternatives/cluely-alternative
+- Cluely alternatives (blog): https://mentora.cv/blog/top-cluely-alternatives-live-ai-copilots
+- Coding / LeetCode: https://mentora.cv/for/coding-interviews-leetcode
+- System design: https://mentora.cv/for/system-design-interviews
+- Behavioral rounds: https://mentora.cv/for/behavioral-rounds
+- Screen-aware AI guide: https://mentora.cv/blog/screen-aware-ai-technical-interviews
 - Sales calls: https://mentora.cv/use-cases/sales-call-copilot
-- System design: https://mentora.cv/use-cases/system-design-interview-assistant
 - About: https://mentora.cv/about
 - Privacy: https://mentora.cv/privacy-policy
 
@@ -54,9 +61,16 @@ Mentora is a desktop AI interview and meeting copilot for candidates and profess
 - [Screen Share Privacy: Invisible AI Overlays for Zoom & Teams](https://mentora.cv/blog/hide-mode-screen-share-meetings.md): How native OS window protection keeps live AI answers off Zoom, Meet, and Teams screen shares.
 - [Visual Screenshot Assist: Solving Code & Architecture Live](https://mentora.cv/blog/screenshot-assist-meeting-summarisation.md): Capture LeetCode problems and architecture diagrams with OCR to get algorithms and trade-offs in real time.
 - [Native Audio Capture vs Cloud Meeting Bots Compared](https://mentora.cv/blog/automated-meeting-notes-action-items-guide.md): Native desktop audio loopback vs cloud meeting bots — latency, privacy, and when each wins.
+- [How to Use Screen-Aware AI in Technical Interviews](https://mentora.cv/blog/screen-aware-ai-technical-interviews.md): How screen-aware AI copilots work in technical interviews — screenshot OCR, undetected overlays for desktop screen sharing, and when Mentora fits.
 - [Best AI copilot for coding interviews when you have no ops hire](https://mentora.cv/use-cases/coding-interview-copilot.md): Mentora is a real-time AI coding interview copilot for solo candidates: sub-second transcription, LeetCode screenshot assist, and screen-share-invisible HUD — starting at $1.
 - [Best live AI copilot for sales calls without meeting bots](https://mentora.cv/use-cases/sales-call-copilot.md): Mentora is a bot-free sales call copilot: live objection handling, playbook-grounded answers, and an invisible desktop HUD for Zoom, Meet, and Teams.
 - [AI assistant for system design interviews with diagram OCR](https://mentora.cv/use-cases/system-design-interview-assistant.md): Use Mentora in system design interviews: capture architecture diagrams with OCR, get trade-off talking points in real time, and keep the overlay invisible on shared screens.
+- [Mentora vs Cluely: which live AI interview copilot should you use?](https://mentora.cv/vs/cluely.md): Looking for a Cluely alternative? Compare Mentora vs Cluely on stealth mode, real-time latency, pricing, and Windows/macOS support — with an honest feature matrix.
+- [Mentora vs Final Round AI: live stealth copilot or practice platform?](https://mentora.cv/vs/final-round-ai.md): Looking for a Final Round AI alternative? Compare Mentora vs Final Round AI on live overlay stealth, latency, pricing, and when practice tools still win.
+- [Mentora vs Orchestra Interview Assistant: live AI for real screens](https://mentora.cv/vs/orchestra-interview-assistant.md): Compare Mentora vs Orchestra Interview Assistant on stealth overlay, latency, pricing, OS support, and which fits technical interviews vs assisted workflows.
+- [AI copilot for coding interviews and LeetCode screens](https://mentora.cv/for/coding-interviews-leetcode.md): Mentora is a stealth desktop AI for coding interviews: sub-second transcription, LeetCode screenshot assist, and a screen-share-invisible overlay on Windows and macOS.
+- [AI assistant for live system design interviews](https://mentora.cv/for/system-design-interviews.md): Use Mentora for system design interviews: diagram OCR, real-time trade-off talking points, and an undetected desktop overlay during whiteboard or Miro shares.
+- [AI copilot for behavioral interview rounds](https://mentora.cv/for/behavioral-rounds.md): Mentora coaches live behavioral rounds with resume-grounded STAR stories, sub-second transcription, and a screen-share-invisible overlay — no meeting bot.
 - [Home](https://mentora.cv/markdown/home.md)
 - [About](https://mentora.cv/markdown/about.md)
 - [Pricing](https://mentora.cv/markdown/pricing.md)

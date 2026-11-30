@@ -14,11 +14,12 @@ Rule: **one site, one page worth the week.** Agent proposes → you approve → 
 
 ## Already shipped in-repo
 
-- `llms.txt` + markdown mirrors (`/markdown/*.md`, `/blog/*.md`, `/use-cases/*.md`)
+- `llms.txt` + markdown mirrors (`/markdown/*.md`, `/blog/*.md`, `/use-cases/*.md`, `/vs/*.md`, `/for/*.md`)
 - Explicit AI bot allow in `robots.txt` (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, …)
 - Prerendered HTML (not empty shells) + pricing in raw HTML
 - Comparison H2s as buyer questions + honest tradeoffs
-- Narrow use-case URLs under `/use-cases/*`
+- Dedicated `/vs/*` comparison landers (feature matrix, pros/cons, FAQ + SoftwareApplication/FAQPage schema)
+- Narrow use-case URLs under `/use-cases/*` and role pages under `/for/*`
 - Internal links inside posts + related guides
 - Published + updated dates on posts/use cases
 - GA4 `ai_referral` event (separate from Google organic)

@@ -12,6 +12,8 @@ import { AuthProvider } from '../src/auth/AuthContext';
 import { AppRoutes } from '../src/AppRoutes';
 import { FOOTER_LEGAL_LINKS } from '../src/content';
 import { getBlogPost } from '../src/content/blog';
+import { getComparison } from '../src/content/comparisons';
+import { getForPage } from '../src/content/forPages';
 import { getUseCase } from '../src/content/useCases';
 import { getPrerenderRoutes } from '../src/routes';
 import { getGoogleClientId } from '../src/lib/google';
@@ -22,9 +24,13 @@ import {
   absoluteUrl,
   blogListingJsonLd,
   blogPostJsonLd,
+  comparisonJsonLd,
   faqJsonLd,
+  forPageJsonLd,
   formatTitle,
   getBlogPostSeo,
+  getComparisonSeo,
+  getForPageSeo,
   getUseCaseSeo,
   homeJsonLd,
   infoPageJsonLd,
@@ -102,6 +108,62 @@ function getSeoForPath(path: string): {
     const jsonLd = useCaseJsonLd(slug);
     if (!page) {
       throw new Error(`Missing SEO for use-case: ${path}`);
+    }
+    return { page, jsonLd: jsonLd ? [jsonLd] : [] };
+  }
+
+  if (path === '/vs') {
+    return {
+      page: {
+        title: 'Mentora vs Alternatives — Cluely, Final Round AI & More',
+        description:
+          'Side-by-side Mentora comparisons: Cluely, Final Round AI, and Orchestra Interview Assistant — stealth, latency, pricing, and OS support.',
+        path: '/vs',
+        keywords:
+          'Mentora vs Cluely, Mentora vs Final Round AI, Cluely alternative, interview copilot comparison',
+      },
+      jsonLd: [],
+    };
+  }
+
+  const vsMatch = path.match(/^\/vs\/([^/]+)$/);
+  if (vsMatch) {
+    const slug = vsMatch[1];
+    if (!getComparison(slug)) {
+      throw new Error(`Unknown comparison slug in route: ${path}`);
+    }
+    const page = getComparisonSeo(slug);
+    const jsonLd = comparisonJsonLd(slug);
+    if (!page) {
+      throw new Error(`Missing SEO for comparison: ${path}`);
+    }
+    return { page, jsonLd: jsonLd ? [jsonLd] : [] };
+  }
+
+  if (path === '/for') {
+    return {
+      page: {
+        title: 'Mentora for Coding, System Design & Behavioral Interviews',
+        description:
+          'Role-specific Mentora pages: coding/LeetCode interviews, system design rounds, and behavioral interviews with stealth desktop AI.',
+        path: '/for',
+        keywords:
+          'AI for coding interviews, AI for system design interviews, AI for behavioral interviews, Mentora for interviews',
+      },
+      jsonLd: [],
+    };
+  }
+
+  const forMatch = path.match(/^\/for\/([^/]+)$/);
+  if (forMatch) {
+    const slug = forMatch[1];
+    if (!getForPage(slug)) {
+      throw new Error(`Unknown for-page slug in route: ${path}`);
+    }
+    const page = getForPageSeo(slug);
+    const jsonLd = forPageJsonLd(slug);
+    if (!page) {
+      throw new Error(`Missing SEO for for-page: ${path}`);
     }
     return { page, jsonLd: jsonLd ? [jsonLd] : [] };
   }

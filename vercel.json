@@ -45,6 +45,11 @@
   ],
   "redirects": [
     {
+      "source": "/alternatives/cluely-alternative",
+      "destination": "/vs/cluely",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

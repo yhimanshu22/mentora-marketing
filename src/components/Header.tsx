@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
   { to: '/blog', label: 'Blog' },
+  { to: '/vs', label: 'Compare' },
   { to: '/use-cases', label: 'Use cases' },
 ] as const;
 

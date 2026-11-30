@@ -20,6 +20,8 @@ const NAV_LINKS = [
 const COMPANY_LINKS = [
   { to: '/blog', label: 'Blog' },
   { to: '/use-cases', label: 'Use cases' },
+  { to: '/vs', label: 'Comparisons' },
+  { to: '/for', label: 'For interviews' },
   ...FOOTER_LEGAL_LINKS,
 ] as const;
 

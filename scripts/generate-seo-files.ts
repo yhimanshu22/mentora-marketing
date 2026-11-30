@@ -9,6 +9,8 @@ import {
   SUBSCRIPTION_PLANS,
 } from '../src/content';
 import { BLOG_POSTS } from '../src/content/blog';
+import { COMPARISONS } from '../src/content/comparisons';
+import { FOR_PAGES } from '../src/content/forPages';
 import { USE_CASES } from '../src/content/useCases';
 import { getPrerenderRoutes } from '../src/routes';
 
@@ -39,7 +41,30 @@ function routeMeta(path: string): { changefreq: string; priority: string; lastmo
       lastmod: post?.updatedAt ?? post?.publishedAt ?? today,
     };
   }
-  if (path === '/blog' || path.startsWith('/use-cases')) {
+  if (path.startsWith('/vs/')) {
+    const slug = path.replace('/vs/', '');
+    const comparison = COMPARISONS.find((item) => item.slug === slug);
+    return {
+      changefreq: 'weekly',
+      priority: '0.9',
+      lastmod: comparison?.updatedAt ?? today,
+    };
+  }
+  if (path.startsWith('/for/')) {
+    const slug = path.replace('/for/', '');
+    const forPage = FOR_PAGES.find((item) => item.slug === slug);
+    return {
+      changefreq: 'weekly',
+      priority: '0.85',
+      lastmod: forPage?.updatedAt ?? today,
+    };
+  }
+  if (
+    path === '/blog' ||
+    path === '/vs' ||
+    path === '/for' ||
+    path.startsWith('/use-cases')
+  ) {
     return { changefreq: 'weekly', priority: '0.8', lastmod: today };
   }
   if (path === '/contact' || path === '/about') {
@@ -116,6 +141,16 @@ const useCaseLines = USE_CASES.map(
     `- [${useCase.h1}](${siteUrl}/use-cases/${useCase.slug}.md): ${useCase.excerpt}`,
 ).join('\n');
 
+const comparisonLines = COMPARISONS.map(
+  (comparison) =>
+    `- [${comparison.h1}](${siteUrl}/vs/${comparison.slug}.md): ${comparison.excerpt}`,
+).join('\n');
+
+const forPageLines = FOR_PAGES.map(
+  (forPage) =>
+    `- [${forPage.h1}](${siteUrl}/for/${forPage.slug}.md): ${forPage.excerpt}`,
+).join('\n');
+
 const llmsTxt = `# Mentora
 
 > ${PRODUCT_ONE_LINER}
@@ -132,6 +167,8 @@ ${PRODUCT_CATEGORY_SENTENCE}
 - Download: ${siteUrl}/#download
 - Blog: ${siteUrl}/blog
 - Use cases: ${siteUrl}/use-cases
+- Comparisons: ${siteUrl}/vs
+- Role pages: ${siteUrl}/for
 - Contact: himu09854@gmail.com
 
 ## Who it is for
@@ -153,11 +190,16 @@ ${pricingLines}
 ## Key URLs (HTML)
 
 - Home: ${siteUrl}/
-- Mentora vs Cluely: ${siteUrl}/blog/mentora-vs-cluely-ai-pricing-comparison
-- Cluely alternatives: ${siteUrl}/blog/top-cluely-alternatives-live-ai-copilots
-- Coding interviews: ${siteUrl}/use-cases/coding-interview-copilot
+- Mentora vs Cluely: ${siteUrl}/vs/cluely
+- Mentora vs Final Round AI: ${siteUrl}/vs/final-round-ai
+- Mentora vs Orchestra: ${siteUrl}/vs/orchestra-interview-assistant
+- Cluely alternative (alias): ${siteUrl}/alternatives/cluely-alternative
+- Cluely alternatives (blog): ${siteUrl}/blog/top-cluely-alternatives-live-ai-copilots
+- Coding / LeetCode: ${siteUrl}/for/coding-interviews-leetcode
+- System design: ${siteUrl}/for/system-design-interviews
+- Behavioral rounds: ${siteUrl}/for/behavioral-rounds
+- Screen-aware AI guide: ${siteUrl}/blog/screen-aware-ai-technical-interviews
 - Sales calls: ${siteUrl}/use-cases/sales-call-copilot
-- System design: ${siteUrl}/use-cases/system-design-interview-assistant
 - About: ${siteUrl}/about
 - Privacy: ${siteUrl}/privacy-policy
 
@@ -165,6 +207,8 @@ ${pricingLines}
 
 ${blogLines}
 ${useCaseLines}
+${comparisonLines}
+${forPageLines}
 - [Home](${siteUrl}/markdown/home.md)
 - [About](${siteUrl}/markdown/about.md)
 - [Pricing](${siteUrl}/markdown/pricing.md)
@@ -198,6 +242,8 @@ mkdirSync(publicDir, { recursive: true });
 mkdirSync(markdownDir, { recursive: true });
 mkdirSync(join(distDir, 'blog'), { recursive: true });
 mkdirSync(join(distDir, 'use-cases'), { recursive: true });
+mkdirSync(join(distDir, 'vs'), { recursive: true });
+mkdirSync(join(distDir, 'for'), { recursive: true });
 
 writeFileSync(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(distDir, 'robots.txt'), robots, 'utf8');
@@ -239,6 +285,39 @@ for (const useCase of USE_CASES) {
   writeFileSync(join(distDir, 'use-cases', `${useCase.slug}.md`), md, 'utf8');
 }
 
+for (const comparison of COMPARISONS) {
+  const matrixSection = {
+    heading: `Feature matrix: Mentora vs ${comparison.competitorName}`,
+    paragraphs: comparison.matrix.map(
+      (row) => `• ${row.feature}: Mentora — ${row.mentora}; ${comparison.competitorName} — ${row.competitor}`,
+    ),
+  };
+  const faqSection = {
+    heading: 'FAQ',
+    paragraphs: comparison.faqs.flatMap((faq) => [faq.question, faq.answer]),
+  };
+  const md = sectionsToMarkdown(
+    comparison.h1,
+    [...comparison.sections, matrixSection, faqSection],
+    {
+      publishedAt: comparison.publishedAt,
+      updatedAt: comparison.updatedAt,
+    },
+  );
+  writeFileSync(join(distDir, 'vs', `${comparison.slug}.md`), md, 'utf8');
+}
+
+for (const forPage of FOR_PAGES) {
+  const md = sectionsToMarkdown(forPage.h1, forPage.sections, {
+    publishedAt: forPage.publishedAt,
+    updatedAt: forPage.updatedAt,
+  });
+  writeFileSync(join(distDir, 'for', `${forPage.slug}.md`), md, 'utf8');
+}
+
+const mirrorCount =
+  BLOG_POSTS.length + USE_CASES.length + COMPARISONS.length + FOR_PAGES.length + 3;
+
 console.log(
-  `Generated SEO files for ${siteUrl} (${routes.length} routes, llms.txt, ${BLOG_POSTS.length + USE_CASES.length + 3} markdown mirrors)`,
+  `Generated SEO files for ${siteUrl} (${routes.length} routes, llms.txt, ${mirrorCount} markdown mirrors)`,
 );

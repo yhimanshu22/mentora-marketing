@@ -22,13 +22,16 @@ export function Hero() {
         </div>
 
         {/* Hero Title */}
-        <h1 className="font-display font-extrabold text-[clamp(2.4rem,6vw,4.5rem)] tracking-tight leading-[1.08] mb-6 text-[#fafafa] max-w-4xl">
-          Real-Time AI Copilot for <span className="bg-gradient-to-r from-orange-400 via-amber-500 to-orange-500 bg-clip-text text-transparent">Live Calls &amp; Interviews</span>
+        <h1 className="font-display font-extrabold text-[clamp(2.2rem,5.5vw,4.1rem)] tracking-tight leading-[1.08] mb-6 text-[#fafafa] max-w-4xl">
+          The Stealth Desktop AI Copilot for{' '}
+          <span className="bg-gradient-to-r from-orange-400 via-amber-500 to-orange-500 bg-clip-text text-transparent">
+            Live Technical Interviews
+          </span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-[1.15rem] text-[#a1a1aa] max-w-2xl mb-10 leading-relaxed font-normal">
-          Mentora is a real-time AI copilot for live calls and interviews with sub-second audio transcription, resume-grounded answers, and a screen-share-invisible desktop overlay — for candidates and professionals who need live answers, not post-call notes.
+          Looking for a Cluely or Final Round AI alternative? Mentora gives you an undetected transparent overlay, ultra-low latency audio, and resume-grounded answers — with zero monthly lock-in.
         </p>
 
         {/* Primary and Secondary CTA group */}
