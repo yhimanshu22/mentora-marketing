@@ -1,66 +1,55 @@
 User-agent: *
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: anthropic-ai
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: Bytespider
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
 User-agent: CCBot
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 

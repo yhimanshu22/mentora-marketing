@@ -110,7 +110,6 @@ const botBlock = aiBots
   .map(
     (bot) => `User-agent: ${bot}
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 `,
@@ -119,7 +118,6 @@ Disallow: /billing/
 
 const robots = `User-agent: *
 Allow: /
-Disallow: /login
 Disallow: /billing
 Disallow: /billing/
 
