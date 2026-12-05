@@ -29,7 +29,7 @@ export type DownloadFile = {
 };
 
 export type DownloadPlatform = {
-  id: 'windows' | 'macos' | 'linux';
+  id: 'windows' | 'macos' | 'android' | 'linux';
   name: string;
   icon: string;
   requirements: string;
@@ -47,6 +47,10 @@ function windowsAssetName(kind: 'setup' | 'msi') {
 
 function macAssetName(arch: 'aarch64' | 'x64') {
   return `${PRODUCT_NAME}_${APP_VERSION}_${arch}.dmg`;
+}
+
+function androidAssetName() {
+  return `${PRODUCT_NAME}_${APP_VERSION}_android.apk`;
 }
 
 // Linux builds paused — re-enable when CI packaging is ready.
@@ -89,6 +93,16 @@ export const MACOS_DOWNLOADS: readonly DownloadFile[] = [
   },
 ];
 
+export const ANDROID_DOWNLOADS: readonly DownloadFile[] = [
+  {
+    id: 'apk',
+    label: 'Download .apk',
+    description: 'Android APK — live phone interview copilot',
+    href: releaseAsset(androidAssetName()),
+    fileName: androidAssetName(),
+  },
+];
+
 export const LINUX_DOWNLOADS: readonly DownloadFile[] = [
   // Linux builds paused — re-enable when CI packaging is ready.
   // {
@@ -121,6 +135,13 @@ export const DOWNLOAD_PLATFORMS: readonly DownloadPlatform[] = [
     icon: 'fab fa-apple',
     requirements: 'macOS 11+ · Apple Silicon or Intel',
     files: MACOS_DOWNLOADS,
+  },
+  {
+    id: 'android',
+    name: 'Android',
+    icon: 'fab fa-android',
+    requirements: 'Android 10+ (Phone & Tablet)',
+    files: ANDROID_DOWNLOADS,
   },
   // {
   //   id: 'linux',

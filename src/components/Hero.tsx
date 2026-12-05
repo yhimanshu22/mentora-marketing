@@ -52,7 +52,7 @@ export function Hero() {
         </div>
 
         <p className="text-xs text-[#71717a] mb-14">
-          Ready in 30 seconds · Windows &amp; macOS
+          Ready in 30 seconds · Windows, macOS &amp; Android APK
         </p>
 
         {/* Live UI Mockup Preview Frame */}

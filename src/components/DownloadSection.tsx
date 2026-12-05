@@ -21,17 +21,17 @@ export function DownloadSection() {
       <div className={container}>
         <div className="text-center max-w-xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#171717] border border-[#2e2e2e] text-[#fafafa] mb-4">
-            Available for macOS &amp; Windows
+            Available for macOS, Windows &amp; Android
           </div>
           <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold tracking-tight text-[#fafafa] mb-3">
-            Download Mentora for Desktop
+            Download Mentora for Desktop &amp; Android
           </h2>
           <p className="text-[#a1a1aa] text-sm">
             Current release v{APP_VERSION} · Zero-bot real-time audio capture.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {DOWNLOAD_PLATFORMS.map((platform) => (
             <div
               key={platform.id}
