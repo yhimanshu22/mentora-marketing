@@ -1,3 +1,5 @@
+import { ANDROID_DOWNLOADS } from '../content';
+import { trackDownload } from '../lib/analytics';
 import { recordDownload } from '../lib/stats';
 import {
   btnPrimary,
@@ -6,7 +8,14 @@ import {
 } from '../lib/classes';
 
 export function Hero() {
+  const androidApk = ANDROID_DOWNLOADS[0];
+
   const handleDownload = () => {
+    recordDownload().catch(console.error);
+  };
+
+  const handleAndroidDownload = () => {
+    trackDownload('Android', androidApk.label);
     recordDownload().catch(console.error);
   };
 
@@ -35,17 +44,39 @@ export function Hero() {
         </p>
 
         {/* Primary and Secondary CTA group */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-4 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4 w-full sm:w-auto">
+          <a
+            href={androidApk.href}
+            onClick={handleAndroidDownload}
+            download
+            className={`${btnPrimary} text-sm px-6 py-3 rounded-xl w-full sm:hidden items-center justify-center gap-2`}
+          >
+            <i className="fab fa-android text-sm" aria-hidden="true" /> Download Android APK
+          </a>
           <a
             href="#download"
             onClick={handleDownload}
-            className={`${btnPrimary} text-sm px-6 py-3 rounded-xl max-sm:w-full flex items-center justify-center gap-2`}
+            className={`${btnPrimary} text-sm px-6 py-3 rounded-xl max-sm:hidden items-center justify-center gap-2`}
           >
             <i className="fas fa-download text-xs" aria-hidden="true" /> Download for Desktop
           </a>
           <a
+            href={androidApk.href}
+            onClick={handleAndroidDownload}
+            download
+            className={`${btnSecondary} text-sm px-6 py-3 rounded-xl max-sm:hidden items-center justify-center gap-2`}
+          >
+            <i className="fab fa-android text-sm" aria-hidden="true" /> Android APK
+          </a>
+          <a
+            href="#download"
+            className={`${btnSecondary} text-sm px-6 py-3 rounded-xl max-sm:w-full items-center justify-center gap-2 sm:hidden`}
+          >
+            <i className="fas fa-laptop text-xs" aria-hidden="true" /> Desktop Downloads
+          </a>
+          <a
             href="#features"
-            className={`${btnSecondary} text-sm px-6 py-3 rounded-xl max-sm:w-full flex items-center justify-center gap-2`}
+            className={`${btnSecondary} text-sm px-6 py-3 rounded-xl max-sm:hidden items-center justify-center gap-2`}
           >
             Explore Capabilities
           </a>

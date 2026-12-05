@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { btnPrimary, container } from '../lib/classes';
+import { ANDROID_DOWNLOADS } from '../content';
+import { btnPrimary, btnSecondary, container } from '../lib/classes';
 import { AuthMenu } from './AuthMenu';
 
 const NAV_LINKS = [
@@ -72,7 +73,7 @@ export function Header() {
           </a>
           <a
             href="/#download"
-            className={`${btnPrimary} text-xs px-4 py-2 rounded-xl`}
+            className={`${btnPrimary} max-sm:hidden text-xs px-4 py-2 rounded-xl`}
           >
             Get Started
           </a>
@@ -113,13 +114,21 @@ export function Header() {
               </a>
             ),
           )}
-          <div className="pt-3 border-t border-[#262626] flex gap-2">
+          <div className="pt-3 border-t border-[#262626] flex flex-col gap-2">
+            <a
+              href={ANDROID_DOWNLOADS[0].href}
+              onClick={() => setMobileOpen(false)}
+              download
+              className={`${btnPrimary} w-full text-center text-xs py-2.5`}
+            >
+              <i className="fab fa-android text-xs" aria-hidden="true" /> Download Android APK
+            </a>
             <a
               href="/#download"
               onClick={() => setMobileOpen(false)}
-              className={`${btnPrimary} w-full text-center text-xs py-2`}
+              className={`${btnSecondary} w-full text-center text-xs py-2`}
             >
-              Download App
+              All Desktop &amp; Mobile Downloads
             </a>
           </div>
         </div>

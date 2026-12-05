@@ -17,7 +17,7 @@ export function DownloadSection() {
   };
 
   return (
-    <section id="download" className="py-24 max-sm:py-16 border-t border-[#262626] bg-[#0a0a0a]">
+    <section id="download" className="scroll-mt-20 py-24 max-sm:py-16 border-t border-[#262626] bg-[#0a0a0a]">
       <div className={container}>
         <div className="text-center max-w-xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#171717] border border-[#2e2e2e] text-[#fafafa] mb-4">
@@ -35,7 +35,10 @@ export function DownloadSection() {
           {DOWNLOAD_PLATFORMS.map((platform) => (
             <div
               key={platform.id}
-              className="p-6 rounded-2xl bg-[#141414] border border-[#262626] hover:border-[#383838] transition-all flex flex-col justify-between"
+              id={`download-${platform.id}`}
+              className={`scroll-mt-20 p-6 rounded-2xl bg-[#141414] border border-[#262626] hover:border-[#383838] transition-all flex flex-col justify-between ${
+                platform.id === 'android' ? 'order-first md:order-last' : ''
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
