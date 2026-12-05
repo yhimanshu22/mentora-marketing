@@ -17,6 +17,7 @@ export const config = {
   nodeEnv: optional('NODE_ENV', 'development'),
   mongodbUri: required('MONGODB_URI'),
   jwtSecret: required('JWT_SECRET'),
+  jwtExpiresIn: '90d' as const,
   googleClientId: required('GOOGLE_CLIENT_ID'),
   googleClientSecret: optional('GOOGLE_CLIENT_SECRET'),
   dodoApiKey: optional('DODO_PAYMENTS_API_KEY'),

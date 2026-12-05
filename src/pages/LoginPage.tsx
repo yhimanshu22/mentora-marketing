@@ -1,4 +1,5 @@
-import { Link, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '../auth/AuthContext';
 import { Footer } from '../components/Footer';
@@ -10,12 +11,52 @@ import { getGoogleClientId, isValidGoogleClientId } from '../lib/google';
 import { PAGE_SEO } from '../seo';
 
 export function LoginPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, token } = useAuth();
+  const [searchParams] = useSearchParams();
+  const isMobileSource = searchParams.get('source') === 'mobile';
+  const mobileRedirectUrl =
+    isMobileSource && token ? `mentora://auth?token=${encodeURIComponent(token)}` : null;
+
   const googleClientId = getGoogleClientId();
   const googleConfigured = isValidGoogleClientId(googleClientId);
 
-  if (isAuthenticated) {
+  useEffect(() => {
+    if (mobileRedirectUrl) {
+      window.location.href = mobileRedirectUrl;
+    }
+  }, [mobileRedirectUrl]);
+
+  if (isAuthenticated && !isMobileSource) {
     return <Navigate to="/" replace />;
+  }
+
+  if (isAuthenticated && mobileRedirectUrl) {
+    return (
+      <>
+        <Seo page={PAGE_SEO.login} />
+        <Header />
+        <main className="w-full overflow-x-hidden py-20 max-sm:py-14">
+          <div className={`${container} max-w-md`}>
+            <div className={`${glassCard} p-8 text-center`}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3">
+                Signed in
+              </p>
+              <h1 className="font-display text-2xl font-bold mb-2">Return to Mentora Mobile</h1>
+              <p className="text-sm text-slate-400 mb-6">
+                Tap below if the Mentora app did not open automatically.
+              </p>
+              <a
+                href={mobileRedirectUrl}
+                className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-slate-200 transition-colors"
+              >
+                Open Mentora Mobile
+              </a>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
   }
 
   return (
@@ -35,7 +76,7 @@ export function LoginPage() {
 
             {googleConfigured ? (
               <div className="flex justify-center">
-                <GoogleSignInButton text="signin_with" />
+                <GoogleSignInButton text="signin_with" skipRedirect={isMobileSource} />
               </div>
             ) : (
               <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-left text-sm text-amber-100">

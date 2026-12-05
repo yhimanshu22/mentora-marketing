@@ -94,14 +94,11 @@ authRouter.post('/google/code', async (req, res) => {
 });
 
 authRouter.get('/me', requireAuth, async (req, res) => {
-  const { userId } = req as AuthenticatedRequest;
-  const user = await User.findById(userId);
-  if (!user) {
-    res.status(404).json({ error: 'User not found' });
-    return;
-  }
+  const { user } = req as AuthenticatedRequest;
+  const token = signAuthToken(user._id.toString(), user.googleId);
 
   res.json({
+    token,
     user: toPublicUser(user),
     entitlements: getEntitlements(user),
   });

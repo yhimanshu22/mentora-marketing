@@ -5,7 +5,7 @@ import type { AuthTokenPayload } from '../types.js';
 
 export function signAuthToken(userId: string, googleId: string): string {
   const payload: AuthTokenPayload = { sub: googleId, userId };
-  return jwt.sign(payload, config.jwtSecret, { expiresIn: '30d' });
+  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
 }
 
 export function verifyAuthToken(token: string): AuthTokenPayload {

@@ -1,7 +1,9 @@
 import type { NextFunction, Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
 
 import { User, type UserDocument } from '../models/User.js';
 import { verifyAuthToken } from '../services/jwt.js';
+import type { AuthTokenPayload } from '../types.js';
 
 export type AuthenticatedRequest = Request & {
   userId: string;
@@ -14,14 +16,25 @@ export async function requireAuth(
   next: NextFunction,
 ): Promise<void> {
   const header = req.headers.authorization;
-  if (!header?.startsWith('Bearer ')) {
+  const token = header?.startsWith('Bearer ') ? header.slice('Bearer '.length).trim() : '';
+  if (!token) {
     res.status(401).json({ error: 'Missing authorization token' });
     return;
   }
 
-  const token = header.slice('Bearer '.length);
+  let payload: AuthTokenPayload;
   try {
-    const payload = verifyAuthToken(token);
+    payload = verifyAuthToken(token);
+  } catch (error) {
+    const message =
+      error instanceof jwt.TokenExpiredError
+        ? 'Session expired. Please sign in again.'
+        : 'Invalid or expired token. Please sign in again.';
+    res.status(401).json({ error: message });
+    return;
+  }
+
+  try {
     const user = await User.findById(payload.userId);
     if (!user) {
       res.status(401).json({ error: 'User not found' });
@@ -32,7 +45,7 @@ export async function requireAuth(
     authReq.userId = user._id.toString();
     authReq.user = user;
     next();
-  } catch {
-    res.status(401).json({ error: 'Invalid or expired token' });
+  } catch (error) {
+    next(error);
   }
 }

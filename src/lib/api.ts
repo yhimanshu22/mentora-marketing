@@ -32,6 +32,9 @@ export async function apiFetch<T>(
 
   const data = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) {
+    if (response.status === 401 && token && typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('mentora:unauthorized'));
+    }
     throw new ApiError(response.status, data.error ?? 'Request failed');
   }
 

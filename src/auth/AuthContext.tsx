@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 
+import { jwtDecode } from 'jwt-decode';
+
 import { apiFetch } from '../lib/api';
 import { trackLogin, trackSignUp } from '../lib/analytics';
 import {
@@ -41,14 +43,31 @@ function readStoredUser(): AuthUser | null {
   }
 }
 
+function isTokenExpired(token: string): boolean {
+  try {
+    const { exp } = jwtDecode<{ exp?: number }>(token);
+    return typeof exp === 'number' && exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
 function readStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
-  return localStorage.getItem(AUTH_TOKEN_KEY);
+  const stored = localStorage.getItem(AUTH_TOKEN_KEY)?.trim();
+  if (!stored || isTokenExpired(stored)) {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    return null;
+  }
+  return stored;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(() => readStoredUser());
   const [token, setToken] = useState<string | null>(() => readStoredToken());
+  const [user, setUser] = useState<AuthUser | null>(() =>
+    readStoredToken() ? readStoredUser() : null,
+  );
   const [entitlements, setEntitlements] = useState<Entitlements | null>(null);
   const [isLoading, setIsLoading] = useState(() =>
     typeof window !== 'undefined' ? Boolean(readStoredToken()) : false,
@@ -80,10 +99,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     try {
       const data = await apiFetch<{
+        token?: string;
         user: AuthUser;
         entitlements: Entitlements;
       }>('/api/auth/me', { token: storedToken });
-      persistSession(storedToken, data.user, data.entitlements);
+      persistSession(data.token ?? storedToken, data.user, data.entitlements);
     } catch {
       clearSession();
     } finally {
@@ -94,6 +114,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refreshSession();
   }, [refreshSession]);
+
+  useEffect(() => {
+    const handleUnauthorized = () => clearSession();
+    window.addEventListener('mentora:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('mentora:unauthorized', handleUnauthorized);
+  }, [clearSession]);
 
   const signInWithGoogleCredential = useCallback(
     async (credential: string) => {

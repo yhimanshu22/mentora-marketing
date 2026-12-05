@@ -114,8 +114,9 @@ export async function hostedTranscribe(
   }
 
   const isWav = audioBytes.length >= 4 && audioBytes.subarray(0, 4).toString('ascii') === 'RIFF';
-  const fileName = isWav ? 'audio.wav' : 'audio.webm';
-  const mimeType = isWav ? 'audio/wav' : 'audio/webm';
+  const isM4a = audioBytes.length >= 8 && audioBytes.subarray(4, 8).toString('ascii') === 'ftyp';
+  const fileName = isWav ? 'audio.wav' : isM4a ? 'audio.m4a' : 'audio.webm';
+  const mimeType = isWav ? 'audio/wav' : isM4a ? 'audio/mp4' : 'audio/webm';
 
   if (hasGroqKey()) {
     try {

@@ -6,11 +6,13 @@ import { useAuth } from '../auth/AuthContext';
 type GoogleSignInButtonProps = {
   onSuccess?: () => void;
   text?: 'signin_with' | 'signup_with' | 'continue_with' | 'signin';
+  skipRedirect?: boolean;
 };
 
 export function GoogleSignInButton({
   onSuccess,
   text = 'continue_with',
+  skipRedirect = false,
 }: GoogleSignInButtonProps) {
   const { signInWithGoogleCredential } = useAuth();
   const navigate = useNavigate();
@@ -20,7 +22,9 @@ export function GoogleSignInButton({
     try {
       await signInWithGoogleCredential(response.credential);
       onSuccess?.();
-      navigate('/');
+      if (!skipRedirect) {
+        navigate('/');
+      }
     } catch {
       // Sign-in errors are surfaced when the API is unreachable or rejects the token.
     }
